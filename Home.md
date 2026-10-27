@@ -1,15 +1,5 @@
 <html><head></head><body><h1>PvPEffects Wiki</h1>
 <p>PvPEffects is a PvP plugin for Paper servers. Killing players earns you permanent potion effects, dying costs you them, and a Vault-powered shop lets players buy effects or cure debuffs. Anti-farming limits stop players from abusing the system.</p>
-<p><strong>Contents</strong></p>
-<ol>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#1-overview--core-mechanics">Overview &amp; Core Mechanics</a></li>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#2-installation--requirements">Installation &amp; Requirements</a></li>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#3-commands--permissions">Commands &amp; Permissions</a></li>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#4-configuration-guide-configyml">Configuration Guide</a></li>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#5-storage--persistence-playersyml">Storage &amp; Persistence</a></li>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#6-updating-from-an-older-version">Updating from an Older Version</a></li>
-<li><a href="https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#7-troubleshooting">Troubleshooting</a></li>
-</ol>
 <hr>
 <h2>1. Overview &amp; Core Mechanics</h2>
 <h3>Permanent effects</h3>
@@ -51,16 +41,6 @@ max-negative-effects | 3 | Max permanent negative effects per player (0 = unlimi
 </body></html># PvPEffects Wiki
 
 PvPEffects is a PvP plugin for Paper servers. Killing players earns you permanent potion effects, dying costs you them, and a Vault-powered shop lets players buy effects or cure debuffs. Anti-farming limits stop players from abusing the system.
-
-**Contents**
-
-1. [[Overview & Core Mechanics](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#1-overview--core-mechanics)](#1-overview--core-mechanics)
-2. [[Installation & Requirements](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#2-installation--requirements)](#2-installation--requirements)
-3. [[Commands & Permissions](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#3-commands--permissions)](#3-commands--permissions)
-4. [[Configuration Guide](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#4-configuration-guide-configyml)](#4-configuration-guide-configyml)
-5. [[Storage & Persistence](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#5-storage--persistence-playersyml)](#5-storage--persistence-playersyml)
-6. [[Updating from an Older Version](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#6-updating-from-an-older-version)](#6-updating-from-an-older-version)
-7. [[Troubleshooting](https://claude.ai/chat/9dc8b5c8-e8cc-4840-aa80-861873b79e2f#7-troubleshooting)](#7-troubleshooting)
 
 ---
 
