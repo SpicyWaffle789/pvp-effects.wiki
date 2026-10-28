@@ -35,8 +35,8 @@
 
 Setting | Default | Meaning
 -- | -- | --
-max-positive-effects | 3 | Max permanent positive effects per player (0 = unlimited)
-max-negative-effects | 3 | Max permanent negative effects per player (0 = unlimited)
+max-positive-effects | 3 | Max permanent positive effects per player. 0 = disabled, -1 = unlimited
+max-negative-effects | 3 | Max permanent negative effects per player. 0 = disabled, -1 = unlimited
 
 </body></html># PvPEffects Wiki
 
@@ -77,14 +77,21 @@ When a player kills another player, two things happen, in this order:
 
 | Setting | Default | Meaning |
 | :--- | :--- | :--- |
-| `max-positive-effects` | `3` | Max permanent positive effects per player (`0` = unlimited) |
-| `max-negative-effects` | `3` | Max permanent negative effects per player (`0` = unlimited) |
+| `max-positive-effects` | `3` | Max permanent positive effects per player. `0` = disabled, `-1` = unlimited |
+| `max-negative-effects` | `3` | Max permanent negative effects per player. `0` = disabled, `-1` = unlimited |
 
-The caps apply to kills, purchases, and penalties. Admin commands (`/pvpeffects add`) bypass them.
+The caps apply to kills, purchases, and penalties. Admin commands (`/pvpeffects add`) bypass the numeric cap, but not a disabled category.
+
+**Disabling a category (`0`)**
+
+- `max-positive-effects: 0`: kills give no reward, `/buyeffect` and `/pvpeffects add ... positive` are refused, and stored positive effects are not applied (they stay in `players.yml`). A PvP victim with no active positive effects takes the negative penalty instead.
+- `max-negative-effects: 0`: PvP deaths give no negative penalty, natural deaths give no temporary debuff, `/cureone` and `/cureall` are unavailable, and stored negative effects are not applied.
+
+After editing the config, run `/pvpeffects reload`. Online players are updated immediately.
 
 ### Natural deaths
 
-Deaths without a player killer (mobs, fall damage, lava, void, suicide) do not change permanent effects. Instead the player receives a **temporary** random negative effect when they respawn, lasting `natural-death.duration-seconds` (default 300 seconds).
+Deaths without a player killer (mobs, fall damage, lava, void, suicide) do not change permanent effects. Instead the player receives a **temporary** random negative effect when they respawn, lasting `natural-death.duration-seconds` (default 300 seconds). The debuff is saved, so disconnecting on the death screen does not avoid it.
 
 ### Economy shop
 
@@ -100,7 +107,7 @@ A player must be able to afford the cost. The plugin checks that the payment act
 
 | Requirement | Details |
 | :--- | :--- |
-| Server software | Paper (or a fork such as Purpur) **26.3** |
+| Server software | Paper (or a fork such as Purpur) **26.2 or newer**, including 26.3 |
 | Java | **25** or higher |
 | Required plugin | [[Vault](https://www.spigotmc.org/resources/vault.34315/)](https://www.spigotmc.org/resources/vault.34315/) |
 | Economy provider | Any Vault-compatible economy (EssentialsX, CMI, CraftConomy, ...) |
@@ -151,10 +158,10 @@ Aliases: `/pvpadmin`, `/peadmin`. Permission: `pvpeffects.admin` (default: op).
 Located at `plugins/PvPEffects/config.yml`.
 
 ```yaml
-# Max permanent positive effects per player. 0 = unlimited.
+# Max permanent positive effects per player. 0 = disabled, -1 = unlimited.
 max-positive-effects: 3
 
-# Max permanent negative effects per player. 0 = unlimited.
+# Max permanent negative effects per player. 0 = disabled, -1 = unlimited.
 max-negative-effects: 3
 
 # Max times a killer can earn a reward from the same victim.
@@ -229,6 +236,7 @@ Effects are stored by their current name, in lowercase.
     - speed
     - strength
   negatives: []
+  pending-debuff: true   # only present while a natural-death debuff is owed
   claimed-kills:
     7c9e6679-7425-40de-944b-e07fc1f90ae7: 1
 ```
@@ -242,6 +250,7 @@ Effects are stored by their current name, in lowercase.
 - **Existing `config.yml`:** old effect names keep working, but updating to the current names is recommended.
 - **Existing `players.yml`:** old names are converted when a player's data loads, and saved in the new format. Unknown effect names are dropped, with a console warning.
 - **Behavior changes:**
+  - `max-positive-effects: 0` and `max-negative-effects: 0` now **disable** that category. They used to mean unlimited. Use `-1` for unlimited.
   - The victim penalty now applies even when the killer is blocked by `max-kills-per-victim`.
   - Kills only count toward `max-kills-per-victim` when a reward is actually granted.
   - Milk and Totem of Undying no longer remove permanent effects.
@@ -255,5 +264,5 @@ Effects are stored by their current name, in lowercase.
 | `Invalid effect '...' in positive-effects` on startup | A name in `config.yml` doesn't exist. Check the spelling against the current effect names. |
 | "No economy provider is available" | Vault is installed but no economy plugin is registered. Install EssentialsX or similar. |
 | `/pvpeffects ...` says "Player not found" | The player must be online, with their exact name. |
-| Plugin refuses to load | Check you are on Paper 26.3 with Java 25, and that Vault is installed. |
+| Plugin refuses to load | Check you are on Paper 26.2 or newer with Java 25, and that Vault is installed. |
 | A player lost effects after `/effect clear` | Vanilla commands can remove permanent effects. Rejoining, respawning or `/pvpeffects add` restores them. |
