@@ -245,19 +245,7 @@ Effects are stored by their current name, in lowercase.
 
 ---
 
-## 6. Updating from an Older Version
-
-- **Existing `config.yml`:** old effect names keep working, but updating to the current names is recommended.
-- **Existing `players.yml`:** old names are converted when a player's data loads, and saved in the new format. Unknown effect names are dropped, with a console warning.
-- **Behavior changes:**
-  - `max-positive-effects: 0` and `max-negative-effects: 0` now **disable** that category. They used to mean unlimited. Use `-1` for unlimited.
-  - The victim penalty now applies even when the killer is blocked by `max-kills-per-victim`.
-  - Kills only count toward `max-kills-per-victim` when a reward is actually granted.
-  - Milk and Totem of Undying no longer remove permanent effects.
-
----
-
-## 7. Troubleshooting
+## 6. Troubleshooting
 
 | Problem | Likely cause and fix |
 | :--- | :--- |
